@@ -10,6 +10,10 @@
     {
       "pattern": "www.ajowacircle.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "ajowacircle.com",
+      "custom_domain": true
     }
   ]
 }
