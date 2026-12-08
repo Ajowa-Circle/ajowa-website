@@ -1,0 +1,108 @@
+.section {
+  --card-gap: 24px;
+  --gutter: clamp(24px, 5.56vw, 80px);
+  padding-block: clamp(48px, 5.56vw, 80px);
+  color: #1b2637;
+}
+
+.header {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  margin-bottom: clamp(28px, 3.47vw, 50px);
+}
+
+.header p {
+  margin: 0 0 6px;
+  color: #404959;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.333vw, 48px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.viewport {
+  container-type: inline-size;
+  overflow: clip;
+  --edge-fade: clamp(16px, 4vw, 64px);
+  mask-image: linear-gradient(to right, transparent, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scrollCards 38s linear infinite;
+}
+
+.viewport:hover .track,
+.viewport:focus-visible .track {
+  animation-play-state: paused;
+}
+
+.cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(calc(100cqw - 2 * var(--gutter)), clamp(280px, calc((100cqw - 2 * var(--gutter) - 2 * var(--card-gap)) / 3), 411px));
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0 var(--card-gap) 0 0;
+  list-style: none;
+}
+
+.cards li {
+  box-sizing: border-box;
+  min-height: 231px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--card-bg);
+}
+
+.cards h3 {
+  margin: 0 0 14px;
+  color: var(--card-title);
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.cards p {
+  margin: 0;
+  color: #596577;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.transparency { --card-bg: #ecebfc; --card-title: #5140ec; }
+.accountability { --card-bg: #f4fdda; --card-title: #637e00; }
+.community { --card-bg: #dfebf7; --card-title: #0c2137; }
+.simplicity { --card-bg: #fee7df; --card-title: #a93815; }
+.structure { --card-bg: #e1f9ef; --card-title: #08764b; }
+
+@keyframes scrollCards {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    mask-image: none;
+    margin-inline: var(--gutter);
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .cards {
+    padding-inline-end: 0;
+  }
+
+  .cards[aria-hidden] {
+    display: none;
+  }
+}

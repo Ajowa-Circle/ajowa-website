@@ -1,0 +1,122 @@
+.section {
+  padding: clamp(48px, 5vw, 72px) clamp(24px, 5.56vw, 80px);
+  background: white;
+}
+
+.banner {
+  --outline-color: #5046e5;
+  position: relative;
+  isolation: isolate;
+  max-width: 1280px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(176deg, #5046e5 33%, #172856 100%);
+  color: white;
+}
+
+.banner[data-variant="about"] {
+  --outline-color: #d3fe3a;
+  background: linear-gradient(176deg, #9fcb01 33%, #405200 100%);
+}
+
+.banner[data-variant="about"] .copy {
+  padding-block: clamp(44px, 5.56vw, 80px) clamp(44px, 5.28vw, 76px);
+}
+
+.banner[data-variant="about"] h2 {
+  max-width: 10em;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  width: min(53%, 680px);
+  padding: clamp(44px, 4.45vw, 64px) 0 clamp(44px, 4.3vw, 62px);
+  margin-left: clamp(36px, 5.76vw, 83px);
+}
+
+.copy h2 {
+  max-width: 11em;
+  margin: 0;
+  font-size: clamp(2rem, 3.333vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.copy p {
+  margin: 26px 0 24px;
+  font-size: clamp(1rem, 1.389vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.button {
+  min-width: 170px;
+  min-height: 56px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 100px;
+  background: #5145df;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.artwork {
+  position: absolute;
+  right: clamp(24px, 6.11vw, 88px);
+  bottom: 0;
+  width: min(43.125%, 552px);
+}
+
+.artwork::before {
+  position: absolute;
+  z-index: -1;
+  inset: 16.34% -15.94% 0 0;
+  background: var(--outline-color);
+  mask: url("/images/ajowa-cta-outlines.svg") center bottom / 100% 100% no-repeat;
+  content: "";
+}
+
+.banner[data-variant="about"] .artwork::before {
+  inset-block-start: 9.53%;
+  mask-image: url("/images/ajowa-about-cta-outlines.svg");
+}
+
+.artwork img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 820px) {
+  .copy,
+  .banner[data-variant="about"] .copy {
+    width: auto;
+    margin: 0;
+    padding: 36px 24px 20px;
+  }
+
+  .copy h2 {
+    max-width: 13em;
+  }
+
+  .artwork {
+    position: relative;
+    right: auto;
+    width: min(100%, 460px);
+    margin-left: auto;
+    margin-right: clamp(12px, 4vw, 36px);
+  }
+}
+
+@media (min-width: 821px) {
+  .banner {
+    display: grid;
+    align-items: center;
+    min-height: min(514px, 36vw);
+  }
+}
