@@ -69,7 +69,7 @@ export default function FaqsContactPage() {
             </div>
             <div>
               <dt>Phone</dt>
-              <dd><a href="tel:+2348030620954">+234 803 062 0954</a></dd>
+              <dd><a href="tel:+2348076711858">+234 807 671 1858</a></dd>
             </div>
             <div>
               <dt>Address</dt>
