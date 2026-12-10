@@ -68,6 +68,10 @@ export default function FaqsContactPage() {
               <dd><a href="mailto:support@ajowacircle.com">support@ajowacircle.com</a></dd>
             </div>
             <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+2348030620954">+234 803 062 0954</a></dd>
+            </div>
+            <div>
               <dt>Address</dt>
               <dd>R14C, Southern View Estate, Orchid Road, Lagos State, Nigeria</dd>
             </div>
