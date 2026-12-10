@@ -65,7 +65,7 @@ export default function FaqsContactPage() {
           <dl className={styles.supportDetails}>
             <div>
               <dt>Email</dt>
-              <dd><a href="mailto:Info@ajowacircle.com">Info@ajowacircle.com</a></dd>
+              <dd><a href="mailto:support@ajowacircle.com">support@ajowacircle.com</a></dd>
             </div>
             <div>
               <dt>Address</dt>
